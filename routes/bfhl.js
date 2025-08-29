@@ -77,7 +77,6 @@ router.post('/', validateContentType, validateBfhlRequest, (req, res) => {
   } catch (error) {
     console.error('Error processing BFHL request:', error);
     
-    // Send error response
     res.status(500).json({
       is_success: false,
       error: "Internal server error",
@@ -86,9 +85,6 @@ router.post('/', validateContentType, validateBfhlRequest, (req, res) => {
   }
 });
 
-/**
- * Handle unsupported methods
- */
 router.all('/', (req, res) => {
   if (req.method !== 'GET' && req.method !== 'POST') {
     res.status(405).json({
